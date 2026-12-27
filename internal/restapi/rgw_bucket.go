@@ -89,7 +89,7 @@ func writeXMLValue(builder *strings.Builder, value any) {
 			writeXMLElement(builder, name, value[name])
 		}
 	default:
-		_ = xml.EscapeText(builder, []byte(fmt.Sprint(value)))
+		_ = xml.EscapeText(builder, fmt.Append(nil, value))
 	}
 }
 
