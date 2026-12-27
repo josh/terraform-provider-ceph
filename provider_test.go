@@ -426,11 +426,9 @@ func startCephMon(wg *sync.WaitGroup, ctx context.Context, confPath string, out 
 		return fmt.Errorf("failed to spawn ceph-mon: %w", err)
 	}
 
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
+	wg.Go(func() {
 		_ = cmd.Wait()
-	}()
+	})
 
 	return nil
 }
@@ -568,11 +566,9 @@ func startCephMgr(wg *sync.WaitGroup, ctx context.Context, confPath string, out 
 		return fmt.Errorf("failed to start MGR: %w", err)
 	}
 
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
+	wg.Go(func() {
 		_ = cmd.Wait()
-	}()
+	})
 
 	return nil
 }
@@ -603,11 +599,9 @@ func startCephRgw(wg *sync.WaitGroup, ctx context.Context, confPath string, out 
 		return fmt.Errorf("failed to start RGW: %w", err)
 	}
 
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
+	wg.Go(func() {
 		_ = cmd.Wait()
-	}()
+	})
 
 	return nil
 }
@@ -644,11 +638,9 @@ func startCephMds(wg *sync.WaitGroup, ctx context.Context, confPath string, out 
 		return fmt.Errorf("failed to start MDS: %w", err)
 	}
 
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
+	wg.Go(func() {
 		_ = cmd.Wait()
-	}()
+	})
 
 	return nil
 }

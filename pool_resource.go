@@ -483,7 +483,7 @@ func (r *PoolResource) Create(ctx context.Context, req resource.CreateRequest, r
 		return
 	}
 
-	tflog.Debug(ctx, "Creating pool", map[string]interface{}{
+	tflog.Debug(ctx, "Creating pool", map[string]any{
 		"name":      data.Name.ValueString(),
 		"pool_type": data.PoolType.ValueString(),
 	})
@@ -498,7 +498,7 @@ func (r *PoolResource) Create(ctx context.Context, req resource.CreateRequest, r
 	}
 
 	if taskInfo != nil {
-		tflog.Debug(ctx, "Pool creation is async, waiting for task", map[string]interface{}{
+		tflog.Debug(ctx, "Pool creation is async, waiting for task", map[string]any{
 			"task_name": taskInfo.Name,
 		})
 		if err := r.client.WaitForTask(ctx, taskInfo); err != nil {
@@ -541,7 +541,7 @@ func (r *PoolResource) Create(ctx context.Context, req resource.CreateRequest, r
 		requested := int(data.PgNum.ValueInt64())
 		target := pgNumForState(pool.PGNumTarget, pool.PGNum)
 		if target != requested {
-			tflog.Debug(ctx, "Reasserting pg_num after creation", map[string]interface{}{
+			tflog.Debug(ctx, "Reasserting pg_num after creation", map[string]any{
 				"requested": requested,
 				"target":    target,
 			})
@@ -650,7 +650,7 @@ func (r *PoolResource) waitForNoPoolEditTask(ctx context.Context, poolName strin
 			if !busy {
 				return nil
 			}
-			tflog.Debug(ctx, "Waiting for running pool edit task to finish", map[string]interface{}{
+			tflog.Debug(ctx, "Waiting for running pool edit task to finish", map[string]any{
 				"pool_name": poolName,
 			})
 		}
@@ -674,7 +674,7 @@ func (r *PoolResource) Read(ctx context.Context, req resource.ReadRequest, resp 
 		return
 	}
 
-	tflog.Debug(ctx, "Reading pool", map[string]interface{}{
+	tflog.Debug(ctx, "Reading pool", map[string]any{
 		"name": data.Name.ValueString(),
 	})
 
@@ -683,7 +683,7 @@ func (r *PoolResource) Read(ctx context.Context, req resource.ReadRequest, resp 
 	pool, err := r.client.GetPool(ctx, poolName)
 	if err != nil {
 		if errors.Is(err, restapi.ErrNotFound) {
-			tflog.Debug(ctx, "Pool not found, removing from state", map[string]interface{}{
+			tflog.Debug(ctx, "Pool not found, removing from state", map[string]any{
 				"pool_name": poolName,
 			})
 			resp.State.RemoveResource(ctx)
@@ -824,7 +824,7 @@ func (r *PoolResource) Update(ctx context.Context, req resource.UpdateRequest, r
 		updateReq.Pool = nil
 	}
 
-	tflog.Debug(ctx, "Updating pool", map[string]interface{}{
+	tflog.Debug(ctx, "Updating pool", map[string]any{
 		"original_name": originalPoolName,
 		"new_name":      newPoolName,
 	})
@@ -851,7 +851,7 @@ func (r *PoolResource) Update(ctx context.Context, req resource.UpdateRequest, r
 	}
 
 	if taskInfo != nil {
-		tflog.Debug(ctx, "Pool update is async, waiting for task", map[string]interface{}{
+		tflog.Debug(ctx, "Pool update is async, waiting for task", map[string]any{
 			"task_name": taskInfo.Name,
 		})
 		if err := r.client.WaitForTask(ctx, taskInfo); err != nil {
@@ -899,7 +899,7 @@ func (r *PoolResource) Delete(ctx context.Context, req resource.DeleteRequest, r
 
 	poolName := data.Name.ValueString()
 
-	tflog.Debug(ctx, "Deleting pool", map[string]interface{}{
+	tflog.Debug(ctx, "Deleting pool", map[string]any{
 		"name": poolName,
 	})
 
@@ -916,7 +916,7 @@ func (r *PoolResource) Delete(ctx context.Context, req resource.DeleteRequest, r
 	}
 
 	if taskInfo != nil {
-		tflog.Debug(ctx, "Pool deletion is async, waiting for task", map[string]interface{}{
+		tflog.Debug(ctx, "Pool deletion is async, waiting for task", map[string]any{
 			"task_name": taskInfo.Name,
 		})
 		if err := r.client.WaitForTask(ctx, taskInfo); err != nil {

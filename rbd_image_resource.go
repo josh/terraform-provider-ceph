@@ -353,7 +353,7 @@ func (r *RBDImageResource) waitForTask(ctx context.Context, taskInfo *restapi.Ta
 		return true
 	}
 
-	tflog.Debug(ctx, "RBD image "+action+" is async, waiting for task", map[string]interface{}{
+	tflog.Debug(ctx, "RBD image "+action+" is async, waiting for task", map[string]any{
 		"task_name": taskInfo.Name,
 	})
 
@@ -419,7 +419,7 @@ func (r *RBDImageResource) Create(ctx context.Context, req resource.CreateReques
 		return
 	}
 
-	tflog.Debug(ctx, "Creating RBD image", map[string]interface{}{
+	tflog.Debug(ctx, "Creating RBD image", map[string]any{
 		"pool_name": data.PoolName.ValueString(),
 		"name":      data.Name.ValueString(),
 		"size":      data.Size.ValueInt64(),
@@ -492,7 +492,7 @@ func (r *RBDImageResource) Read(ctx context.Context, req resource.ReadRequest, r
 		return
 	}
 
-	tflog.Debug(ctx, "Reading RBD image", map[string]interface{}{
+	tflog.Debug(ctx, "Reading RBD image", map[string]any{
 		"pool_name": data.PoolName.ValueString(),
 		"name":      data.Name.ValueString(),
 	})
@@ -500,7 +500,7 @@ func (r *RBDImageResource) Read(ctx context.Context, req resource.ReadRequest, r
 	image, err := r.client.GetRBDImage(ctx, data.PoolName.ValueString(), data.Namespace.ValueString(), data.Name.ValueString())
 	if err != nil {
 		if errors.Is(err, restapi.ErrNotFound) {
-			tflog.Debug(ctx, "RBD image not found, removing from state", map[string]interface{}{
+			tflog.Debug(ctx, "RBD image not found, removing from state", map[string]any{
 				"pool_name": data.PoolName.ValueString(),
 				"name":      data.Name.ValueString(),
 			})
@@ -601,7 +601,7 @@ func (r *RBDImageResource) Update(ctx context.Context, req resource.UpdateReques
 		updateReq.Name = nil
 	}
 
-	tflog.Debug(ctx, "Updating RBD image", map[string]interface{}{
+	tflog.Debug(ctx, "Updating RBD image", map[string]any{
 		"pool_name": state.PoolName.ValueString(),
 		"name":      imageName,
 	})
@@ -653,7 +653,7 @@ func (r *RBDImageResource) Delete(ctx context.Context, req resource.DeleteReques
 	ctx, cancel := context.WithTimeout(ctx, deleteTimeout)
 	defer cancel()
 
-	tflog.Debug(ctx, "Deleting RBD image", map[string]interface{}{
+	tflog.Debug(ctx, "Deleting RBD image", map[string]any{
 		"pool_name": data.PoolName.ValueString(),
 		"name":      data.Name.ValueString(),
 	})

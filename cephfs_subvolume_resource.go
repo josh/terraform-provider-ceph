@@ -237,7 +237,7 @@ func (r *CephFSSubvolumeResource) Create(ctx context.Context, req resource.Creat
 		createReq.PoolLayout = data.PoolLayout.ValueString()
 	}
 
-	tflog.Debug(ctx, "Creating CephFS subvolume", map[string]interface{}{
+	tflog.Debug(ctx, "Creating CephFS subvolume", map[string]any{
 		"vol_name":    data.VolName.ValueString(),
 		"subvol_name": data.Name.ValueString(),
 	})
@@ -273,7 +273,7 @@ func (r *CephFSSubvolumeResource) Read(ctx context.Context, req resource.ReadReq
 		return
 	}
 
-	tflog.Debug(ctx, "Reading CephFS subvolume", map[string]interface{}{
+	tflog.Debug(ctx, "Reading CephFS subvolume", map[string]any{
 		"vol_name":    data.VolName.ValueString(),
 		"subvol_name": data.Name.ValueString(),
 	})
@@ -281,7 +281,7 @@ func (r *CephFSSubvolumeResource) Read(ctx context.Context, req resource.ReadReq
 	info, err := r.client.CephFSSubvolumeInfo(ctx, data.VolName.ValueString(), data.Name.ValueString(), data.GroupName.ValueString())
 	if err != nil {
 		if errors.Is(err, restapi.ErrNotFound) {
-			tflog.Debug(ctx, "CephFS subvolume not found, removing from state", map[string]interface{}{
+			tflog.Debug(ctx, "CephFS subvolume not found, removing from state", map[string]any{
 				"vol_name":    data.VolName.ValueString(),
 				"subvol_name": data.Name.ValueString(),
 			})
@@ -324,7 +324,7 @@ func (r *CephFSSubvolumeResource) Update(ctx context.Context, req resource.Updat
 			GroupName:  data.GroupName.ValueString(),
 		}
 
-		tflog.Debug(ctx, "Updating CephFS subvolume", map[string]interface{}{
+		tflog.Debug(ctx, "Updating CephFS subvolume", map[string]any{
 			"vol_name":    data.VolName.ValueString(),
 			"subvol_name": data.Name.ValueString(),
 			"size":        data.Size.ValueInt64(),
@@ -371,7 +371,7 @@ func (r *CephFSSubvolumeResource) Delete(ctx context.Context, req resource.Delet
 	ctx, cancel := context.WithTimeout(ctx, deleteTimeout)
 	defer cancel()
 
-	tflog.Debug(ctx, "Deleting CephFS subvolume", map[string]interface{}{
+	tflog.Debug(ctx, "Deleting CephFS subvolume", map[string]any{
 		"vol_name":    data.VolName.ValueString(),
 		"subvol_name": data.Name.ValueString(),
 	})

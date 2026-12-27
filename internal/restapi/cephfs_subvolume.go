@@ -19,23 +19,23 @@ type SubvolumeListEntry struct {
 }
 
 type SubvolumeInfo struct {
-	Path          string      `json:"path"`
-	Type          string      `json:"type"`
-	UID           int         `json:"uid"`
-	GID           int         `json:"gid"`
-	Atime         string      `json:"atime"`
-	Mtime         string      `json:"mtime"`
-	Ctime         string      `json:"ctime"`
-	Mode          int         `json:"mode"`
-	DataPool      string      `json:"data_pool"`
-	CreatedAt     string      `json:"created_at"`
-	BytesQuota    interface{} `json:"bytes_quota"`
-	BytesUsed     int         `json:"bytes_used"`
-	BytesPcent    string      `json:"bytes_pcent"`
-	PoolNamespace string      `json:"pool_namespace"`
-	Features      []string    `json:"features"`
-	State         string      `json:"state"`
-	Earmark       string      `json:"earmark"`
+	Path          string   `json:"path"`
+	Type          string   `json:"type"`
+	UID           int      `json:"uid"`
+	GID           int      `json:"gid"`
+	Atime         string   `json:"atime"`
+	Mtime         string   `json:"mtime"`
+	Ctime         string   `json:"ctime"`
+	Mode          int      `json:"mode"`
+	DataPool      string   `json:"data_pool"`
+	CreatedAt     string   `json:"created_at"`
+	BytesQuota    any      `json:"bytes_quota"`
+	BytesUsed     int      `json:"bytes_used"`
+	BytesPcent    string   `json:"bytes_pcent"`
+	PoolNamespace string   `json:"pool_namespace"`
+	Features      []string `json:"features"`
+	State         string   `json:"state"`
+	Earmark       string   `json:"earmark"`
 }
 
 type SubvolumeCreateRequest struct {

@@ -158,7 +158,7 @@ func (r *RBDSnapshotResource) waitForTask(ctx context.Context, taskInfo *restapi
 		return true
 	}
 
-	tflog.Debug(ctx, "RBD snapshot "+action+" is async, waiting for task", map[string]interface{}{
+	tflog.Debug(ctx, "RBD snapshot "+action+" is async, waiting for task", map[string]any{
 		"task_name": taskInfo.Name,
 	})
 

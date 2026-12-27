@@ -35,13 +35,11 @@ func TestAccRestAPIClient_concurrentQuotaUpdates(t *testing.T) {
 		var wg sync.WaitGroup
 		errs := make(chan error, 2)
 		for _, quotaType := range []string{"user", "bucket"} {
-			wg.Add(1)
-			go func() {
-				defer wg.Done()
+			wg.Go(func() {
 				if err := client.RGWSetUserQuota(t.Context(), testUID, quotaType, true, int64(1024+i), -1); err != nil {
 					errs <- fmt.Errorf("%s quota (round %d): %w", quotaType, i, err)
 				}
-			}()
+			})
 		}
 		wg.Wait()
 		close(errs)

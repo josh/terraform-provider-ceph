@@ -215,7 +215,7 @@ func TestAccCephPoolResource_TracksPgNumTarget(t *testing.T) {
 					// for the target to settle before the refresh below reads it.
 					// The physical pg_num is still ~32, mid-merge, at this point.
 					settled := false
-					for i := 0; i < 60; i++ {
+					for range 60 {
 						p, err := client.GetPool(context.Background(), poolName)
 						if err == nil && p.PGNumTarget == 8 {
 							settled = true
@@ -316,7 +316,7 @@ func TestAccCephPoolResource_AutoscaleOnKeepsPinnedPgpNum(t *testing.T) {
 					// the configured value so the refresh below would see the
 					// divergence if it tracked Ceph's count.
 					moved := false
-					for i := 0; i < 180; i++ {
+					for range 180 {
 						p, err := client.GetPool(context.Background(), poolName)
 						if err == nil && p.PGPlacementNum > 1 {
 							moved = true

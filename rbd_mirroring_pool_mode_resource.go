@@ -93,7 +93,7 @@ func (r *RBDMirroringPoolModeResource) waitForTask(ctx context.Context, taskInfo
 		return true
 	}
 
-	tflog.Debug(ctx, "RBD mirroring pool mode "+action+" is async, waiting for task", map[string]interface{}{
+	tflog.Debug(ctx, "RBD mirroring pool mode "+action+" is async, waiting for task", map[string]any{
 		"task_name": taskInfo.Name,
 	})
 

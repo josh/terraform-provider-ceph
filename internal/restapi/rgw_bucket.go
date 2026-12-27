@@ -291,7 +291,7 @@ func (c *Client) RGWGetBucketWithRetry(ctx context.Context, bucketName string) (
 	}
 	url := c.endpoint.JoinPath("/api/rgw/bucket", bucketName).String()
 
-	for attempt := 0; attempt < len(retryDelays); attempt++ {
+	for attempt := range len(retryDelays) {
 		if ctx.Err() != nil {
 			return nil, ctx.Err()
 		}

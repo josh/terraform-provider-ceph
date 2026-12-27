@@ -31,8 +31,8 @@ type CephFSMdsMap struct {
 }
 
 type CephFSCreateRequest struct {
-	Name        string                 `json:"name"`
-	ServiceSpec map[string]interface{} `json:"service_spec"`
+	Name        string         `json:"name"`
+	ServiceSpec map[string]any `json:"service_spec"`
 }
 
 // <https://docs.ceph.com/en/latest/mgr/ceph_api/#get--api-cephfs>

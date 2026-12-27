@@ -214,7 +214,7 @@ func (r *CephFSSubvolumeGroupResource) Create(ctx context.Context, req resource.
 		createReq.PoolLayout = data.PoolLayout.ValueString()
 	}
 
-	tflog.Debug(ctx, "Creating CephFS subvolume group", map[string]interface{}{
+	tflog.Debug(ctx, "Creating CephFS subvolume group", map[string]any{
 		"vol_name":   data.VolName.ValueString(),
 		"group_name": data.Name.ValueString(),
 	})
@@ -266,7 +266,7 @@ func (r *CephFSSubvolumeGroupResource) Read(ctx context.Context, req resource.Re
 		return
 	}
 
-	tflog.Debug(ctx, "Reading CephFS subvolume group", map[string]interface{}{
+	tflog.Debug(ctx, "Reading CephFS subvolume group", map[string]any{
 		"vol_name":   data.VolName.ValueString(),
 		"group_name": data.Name.ValueString(),
 	})
@@ -274,7 +274,7 @@ func (r *CephFSSubvolumeGroupResource) Read(ctx context.Context, req resource.Re
 	info, err := r.client.CephFSSubvolumeGroupInfo(ctx, data.VolName.ValueString(), data.Name.ValueString())
 	if err != nil {
 		if errors.Is(err, restapi.ErrNotFound) {
-			tflog.Debug(ctx, "CephFS subvolume group not found, removing from state", map[string]interface{}{
+			tflog.Debug(ctx, "CephFS subvolume group not found, removing from state", map[string]any{
 				"vol_name":   data.VolName.ValueString(),
 				"group_name": data.Name.ValueString(),
 			})
@@ -310,7 +310,7 @@ func (r *CephFSSubvolumeGroupResource) Update(ctx context.Context, req resource.
 	ctx, cancel := context.WithTimeout(ctx, updateTimeout)
 	defer cancel()
 
-	tflog.Debug(ctx, "Updating CephFS subvolume group", map[string]interface{}{
+	tflog.Debug(ctx, "Updating CephFS subvolume group", map[string]any{
 		"vol_name":   data.VolName.ValueString(),
 		"group_name": data.Name.ValueString(),
 	})
@@ -365,7 +365,7 @@ func (r *CephFSSubvolumeGroupResource) Delete(ctx context.Context, req resource.
 	ctx, cancel := context.WithTimeout(ctx, deleteTimeout)
 	defer cancel()
 
-	tflog.Debug(ctx, "Deleting CephFS subvolume group", map[string]interface{}{
+	tflog.Debug(ctx, "Deleting CephFS subvolume group", map[string]any{
 		"vol_name":   data.VolName.ValueString(),
 		"group_name": data.Name.ValueString(),
 	})

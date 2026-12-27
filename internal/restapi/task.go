@@ -119,7 +119,7 @@ func (c *Client) WaitForTask(ctx context.Context, taskInfo *TaskInfo) error {
 		}
 
 		for _, task := range tasks.ExecutingTasks {
-			tflog.Trace(ctx, "Executing task", map[string]interface{}{
+			tflog.Trace(ctx, "Executing task", map[string]any{
 				"name":       task.Name,
 				"metadata":   task.Metadata,
 				"progress":   task.Progress,
@@ -128,7 +128,7 @@ func (c *Client) WaitForTask(ctx context.Context, taskInfo *TaskInfo) error {
 		}
 
 		for _, task := range tasks.FinishedTasks {
-			tflog.Trace(ctx, "Finished task", map[string]interface{}{
+			tflog.Trace(ctx, "Finished task", map[string]any{
 				"name":     task.Name,
 				"metadata": task.Metadata,
 				"success":  task.Success,
@@ -137,7 +137,7 @@ func (c *Client) WaitForTask(ctx context.Context, taskInfo *TaskInfo) error {
 			})
 		}
 
-		tflog.Debug(ctx, "Polling tasks", map[string]interface{}{
+		tflog.Debug(ctx, "Polling tasks", map[string]any{
 			"executing_task_count": len(tasks.ExecutingTasks),
 			"finished_task_count":  len(tasks.FinishedTasks),
 			"target_task_name":     taskInfo.Name,
@@ -174,7 +174,7 @@ func (c *Client) WaitForTask(ctx context.Context, taskInfo *TaskInfo) error {
 
 		if finished != nil {
 			if !finished.Success {
-				tflog.Error(ctx, "Task failed", map[string]interface{}{
+				tflog.Error(ctx, "Task failed", map[string]any{
 					"task_name": taskInfo.Name,
 					"metadata":  taskInfo.Metadata,
 					"exception": finished.Exception,
@@ -183,7 +183,7 @@ func (c *Client) WaitForTask(ctx context.Context, taskInfo *TaskInfo) error {
 				return fmt.Errorf("task '%s' failed: %v", taskInfo.Name, finished.Exception)
 			}
 
-			tflog.Debug(ctx, "Task completed successfully", map[string]interface{}{
+			tflog.Debug(ctx, "Task completed successfully", map[string]any{
 				"task_name": taskInfo.Name,
 				"metadata":  taskInfo.Metadata,
 				"duration":  finished.Duration,
@@ -191,7 +191,7 @@ func (c *Client) WaitForTask(ctx context.Context, taskInfo *TaskInfo) error {
 			return nil
 		}
 
-		logFields := map[string]interface{}{
+		logFields := map[string]any{
 			"task_name": taskInfo.Name,
 			"metadata":  taskInfo.Metadata,
 		}

@@ -143,12 +143,12 @@ func (r *CephFSResource) Create(ctx context.Context, req resource.CreateRequest,
 
 	createReq := restapi.CephFSCreateRequest{
 		Name: data.Name.ValueString(),
-		ServiceSpec: map[string]interface{}{
-			"placement": map[string]interface{}{},
+		ServiceSpec: map[string]any{
+			"placement": map[string]any{},
 		},
 	}
 
-	tflog.Debug(ctx, "Creating CephFS filesystem", map[string]interface{}{
+	tflog.Debug(ctx, "Creating CephFS filesystem", map[string]any{
 		"name": data.Name.ValueString(),
 	})
 
@@ -174,7 +174,7 @@ func (r *CephFSResource) Create(ctx context.Context, req resource.CreateRequest,
 			)
 			return
 		}
-		tflog.Debug(ctx, "Waiting for CephFS filesystem to be ready", map[string]interface{}{
+		tflog.Debug(ctx, "Waiting for CephFS filesystem to be ready", map[string]any{
 			"name": data.Name.ValueString(),
 		})
 		select {
@@ -204,7 +204,7 @@ func (r *CephFSResource) Read(ctx context.Context, req resource.ReadRequest, res
 		return
 	}
 
-	tflog.Debug(ctx, "Reading CephFS filesystem", map[string]interface{}{
+	tflog.Debug(ctx, "Reading CephFS filesystem", map[string]any{
 		"name": data.Name.ValueString(),
 	})
 
@@ -213,7 +213,7 @@ func (r *CephFSResource) Read(ctx context.Context, req resource.ReadRequest, res
 	fs, err := r.client.CephFSGetByName(ctx, fsName)
 	if err != nil {
 		if errors.Is(err, restapi.ErrNotFound) {
-			tflog.Debug(ctx, "CephFS filesystem not found, removing from state", map[string]interface{}{
+			tflog.Debug(ctx, "CephFS filesystem not found, removing from state", map[string]any{
 				"fs_name": fsName,
 			})
 			resp.State.RemoveResource(ctx)
@@ -280,7 +280,7 @@ func (r *CephFSResource) Delete(ctx context.Context, req resource.DeleteRequest,
 
 	fsName := data.Name.ValueString()
 
-	tflog.Debug(ctx, "Deleting CephFS filesystem", map[string]interface{}{
+	tflog.Debug(ctx, "Deleting CephFS filesystem", map[string]any{
 		"name": fsName,
 	})
 
